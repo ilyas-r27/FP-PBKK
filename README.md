@@ -41,6 +41,23 @@ cp .env.example .env.local    # NEXT_PUBLIC_API_URL=http://localhost:3000
 pnpm dev                      # http://localhost:3001
 ```
 
+### E-mail (Mailpit)
+
+The backend sends e-mails to the SMTP server in `backend/.env`
+(`localhost:1025` by default). For development use
+[Mailpit](https://github.com/axllent/mailpit/releases): download
+`mailpit-windows-amd64.zip` (or the build for your OS), unzip it and run
+
+```bash
+./mailpit          # SMTP on localhost:1025, inbox at http://localhost:8025
+```
+
+Every e-mail the app sends (new request, approved, rejected, reminders, …)
+then appears in the web inbox at http://localhost:8025. Nothing is delivered
+to real addresses. Without Mailpit the app still works; failed e-mails are
+only logged. To send real e-mails, put your own SMTP server and credentials
+in `backend/.env`.
+
 ## Demo accounts (from `pnpm seed`)
 
 All seed accounts use the password **`Password123`** (or the value of

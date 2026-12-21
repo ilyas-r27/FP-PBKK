@@ -7,12 +7,12 @@ export function layout(
   link?: { url: string; label: string },
 ) {
   const button = link
-    ? `<p><a href="${escapeHtml(link.url)}" style="display:inline-block;padding:10px 16px;background:#0d6efd;color:#fff;text-decoration:none;border-radius:6px">${escapeHtml(link.label)}</a></p>`
+    ? `<p><a href="${escapeHtml(link.url)}" style="display:inline-block;padding:10px 16px;background-color:#ffa200;background-image:linear-gradient(180deg,#fbe925 0%,#ffa200 100%);color:#233d80;font-weight:bold;text-decoration:none;border-radius:999px">${escapeHtml(link.label)}</a></p>`
     : '';
   return `<!DOCTYPE html>
-<html><body style="font-family:Arial,sans-serif;background:#f5f6f8;padding:24px">
+<html><body style="font-family:'Work Sans',Arial,sans-serif;background:#f4f7fa;padding:24px">
   <div style="max-width:560px;margin:auto;background:#fff;border-radius:8px;padding:24px">
-    <h2 style="margin-top:0;color:#0d6efd">PinjamRuang</h2>
+    <h2 style="margin-top:0;color:#233d80">PinjamRuang</h2>
     <h3>${escapeHtml(title)}</h3>
     ${body}
     ${button}
