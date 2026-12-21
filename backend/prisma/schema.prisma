@@ -1,0 +1,138 @@
+// PinjamRuang database schema. See docs/PROJECT.md for the design.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// SQLite has no enums, so roles and statuses are strings; the allowed values
+// live in src/common/enums.ts and are validated there.
+
+model User {
+  id               String   @id @default(uuid())
+  email            String   @unique
+  name             String
+  nrpNip           String   @unique // NRP for students, NIP for lecturers
+  passwordHash     String
+  role             String   @default("STUDENT") // STUDENT | LECTURER | ADMIN
+  refreshTokenHash String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  bookings       Booking[]        @relation("Requester")
+  supervising    Booking[]        @relation("Supervisor")
+  historyEntries BookingHistory[]
+
+  @@map("users")
+}
+
+model Facility {
+  id    Int    @id @default(autoincrement())
+  name  String @unique // e.g. "AC", "Projector"
+  rooms Room[]
+
+  @@map("facilities")
+}
+
+model Room {
+  id         String     @id @default(uuid())
+  code       String     @unique // e.g. "IF-101"
+  name       String
+  building   String
+  floor      Int
+  capacity   Int
+  isActive   Boolean    @default(true) // false = under maintenance
+  facilities Facility[]
+  photos     RoomPhoto[]
+  bookings   Booking[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@map("rooms")
+}
+
+model RoomPhoto {
+  id        String   @id @default(uuid())
+  roomId    String
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  fileName  String
+  createdAt DateTime @default(now())
+
+  @@map("room_photos")
+}
+
+model Equipment {
+  id            String             @id @default(uuid())
+  name          String             @unique
+  description   String?
+  totalQuantity Int
+  photoFileName String?
+  isActive      Boolean            @default(true)
+  bookings      BookingEquipment[]
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@map("equipment")
+}
+
+model Booking {
+  id              String   @id @default(uuid())
+  code            String   @unique // e.g. BK-20261221-7Q2X
+  requesterId     String
+  requester       User     @relation("Requester", fields: [requesterId], references: [id], onDelete: Cascade)
+  supervisorId    String?
+  supervisor      User?    @relation("Supervisor", fields: [supervisorId], references: [id], onDelete: SetNull)
+  roomId          String
+  room            Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  startAt         DateTime
+  endAt           DateTime
+  purpose         String
+  attendees       Int
+  // PENDING_LECTURER | PENDING_ADMIN | APPROVED | REJECTED | CANCELLED | COMPLETED
+  status          String
+  letterFileName  String?
+  rejectionReason String?
+  seriesId        String? // shared by all occurrences of a weekly booking
+  reminderSentAt  DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  equipment BookingEquipment[]
+  history   BookingHistory[]
+
+  @@index([roomId, startAt, endAt])
+  @@index([status])
+  @@index([requesterId])
+  @@index([seriesId])
+  @@map("bookings")
+}
+
+model BookingEquipment {
+  bookingId   String
+  booking     Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  equipmentId String
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  quantity    Int
+
+  @@id([bookingId, equipmentId])
+  @@map("booking_equipment")
+}
+
+model BookingHistory {
+  id         String   @id @default(uuid())
+  bookingId  String
+  booking    Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  actorId    String? // null = the system (auto-reject, scheduled jobs)
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  fromStatus String?
+  toStatus   String
+  note       String?
+  createdAt  DateTime @default(now())
+
+  @@index([bookingId])
+  @@map("booking_history")
+}

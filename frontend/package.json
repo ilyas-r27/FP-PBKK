@@ -1,0 +1,30 @@
+{
+  "name": "pinjamruang-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@fontsource/work-sans": "^5.3.1",
+    "bootstrap": "^5.3.9",
+    "chart.js": "^4.6.3",
+    "next": "15.5.4",
+    "react": "19.1.0",
+    "react-bootstrap-icons": "^1.11.6",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.5.4",
+    "typescript": "^5.9.3"
+  }
+}

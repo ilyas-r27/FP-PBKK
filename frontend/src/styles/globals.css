@@ -1,0 +1,657 @@
+/*
+ * PinjamRuang theme: ITS colours on top of Bootstrap 5.
+ * Bootstrap reads --bs-* variables, so overriding them recolours buttons,
+ * links, focus rings, etc. without a Sass build.
+ */
+:root {
+  --navy: #233d80;
+  --navy-deep: #273a80;
+  --blue: #0078c1;
+  --blue-bright: #0f8ad2;
+  --sky: #86c5e4;
+  --blue-50: #e3f1fa;
+  --blue-200: #b9dcf2;
+  --yellow: #fbe925;
+  --orange: #ffa200;
+  --amber: #e8a200;
+  --green: #2bb673;
+  --red: #d64545;
+  --surface: #f4f7fa;
+  --field: #f2f5f8;
+  --line: #e1e7ec;
+  --line-strong: #cfd9e0;
+  --slate-400: #869fb1;
+  --slate-500: #7994a9;
+  --slate-700: #435d74;
+
+  --sidebar-width: 248px;
+  --radius-card: 16px;
+  --shadow-card: 0 6px 18px #1b2f6614;
+  --gradient-hero: linear-gradient(138deg, #86c5e4 0%, #0078c1 38%, #273a80 100%);
+  --gradient-card: linear-gradient(135deg, #0f8ad2 0%, #273a80 100%);
+  --gradient-cta: linear-gradient(180deg, #fbe925 0%, #ffa200 100%);
+
+  --bs-primary: var(--navy);
+  --bs-primary-rgb: 35, 61, 128;
+  --bs-link-color: var(--blue);
+  --bs-link-color-rgb: 0, 120, 193;
+  --bs-link-hover-color: var(--navy);
+  --bs-body-font-family: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-color: var(--slate-700);
+  --bs-body-bg: var(--surface);
+  --bs-border-color: var(--line);
+  --bs-border-radius: 10px;
+  --bs-success: var(--green);
+  --bs-success-rgb: 43, 182, 115;
+  --bs-danger: var(--red);
+  --bs-danger-rgb: 214, 69, 69;
+  --bs-warning: var(--amber);
+  --bs-warning-rgb: 232, 162, 0;
+}
+
+body {
+  background: var(--surface);
+  font-size: 0.95rem;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  font-weight: 500;
+  border-radius: 10px;
+}
+.btn-primary {
+  --bs-btn-bg: var(--navy);
+  --bs-btn-border-color: var(--navy);
+  --bs-btn-hover-bg: var(--blue);
+  --bs-btn-hover-border-color: var(--blue);
+  --bs-btn-active-bg: var(--navy-deep);
+  --bs-btn-active-border-color: var(--navy-deep);
+  --bs-btn-disabled-bg: var(--slate-400);
+  --bs-btn-disabled-border-color: var(--slate-400);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--navy);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-bg: var(--blue-50);
+  --bs-btn-hover-color: var(--navy);
+  --bs-btn-hover-border-color: var(--blue-200);
+  --bs-btn-active-bg: var(--blue-50);
+  --bs-btn-active-color: var(--navy);
+}
+/* the yellow "call to action" button from the ITS site */
+.btn-cta {
+  background: var(--gradient-cta);
+  color: var(--navy);
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  padding-inline: 1.25rem;
+}
+.btn-cta:hover,
+.btn-cta:focus {
+  color: var(--navy);
+  filter: brightness(0.97);
+  box-shadow: 0 4px 14px #ffa20055;
+}
+.btn-cta:disabled {
+  color: var(--navy);
+  opacity: 0.6;
+}
+
+/* ---------- forms ---------- */
+.form-control,
+.form-select {
+  background-color: var(--field);
+  border-color: var(--line);
+  border-radius: 10px;
+  color: var(--slate-700);
+}
+.form-control:focus,
+.form-select:focus {
+  background-color: #fff;
+  border-color: var(--blue-bright);
+  box-shadow: 0 0 0 0.2rem #0f8ad233;
+}
+.form-label {
+  font-weight: 500;
+  color: var(--navy);
+  font-size: 0.875rem;
+}
+.form-check-input:checked {
+  background-color: var(--navy);
+  border-color: var(--navy);
+}
+
+/* ---------- layout: sidebar + main ---------- */
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  background: #fff;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px;
+  overflow-y: auto;
+  z-index: 1030;
+}
+.app-main {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  padding: 32px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--navy);
+  text-decoration: none;
+  padding: 0 8px 24px;
+}
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--gradient-card);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.brand span b {
+  color: var(--blue);
+}
+.nav-section {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--slate-400);
+  text-transform: uppercase;
+  margin: 18px 12px 8px;
+}
+.nav-item-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 2px;
+  border-radius: 10px;
+  color: var(--slate-500);
+  text-decoration: none;
+  font-weight: 500;
+  border: 0;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.nav-item-link:hover {
+  background: var(--blue-50);
+  color: var(--navy);
+}
+.nav-item-link.active {
+  background: var(--navy);
+  color: #fff;
+}
+.nav-item-link .badge-count {
+  margin-left: auto;
+  background: var(--orange);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.nav-item-link.active .badge-count {
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+/* small screens: the sidebar becomes an off-canvas drawer */
+.sidebar-backdrop {
+  display: none;
+}
+.icon-btn.menu-toggle {
+  display: none;
+}
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 0 0 30px #0003;
+  }
+  .app-sidebar.open {
+    transform: none;
+  }
+  .sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #0b1a3a66;
+    z-index: 1029;
+  }
+  .app-main {
+    margin-left: 0;
+    padding: 20px 16px;
+  }
+  .icon-btn.menu-toggle {
+    display: inline-grid;
+  }
+}
+
+/* ---------- header ---------- */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.page-header h1 {
+  font-size: 1.75rem;
+  margin: 0;
+}
+.page-header .subtitle {
+  color: var(--slate-400);
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+}
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--navy);
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  text-decoration: none;
+}
+.icon-btn:hover {
+  background: var(--blue-50);
+  color: var(--navy);
+}
+.icon-btn .dot {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid #fff;
+}
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gradient-card);
+  color: #fff;
+  font-weight: 600;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* ---------- cards ---------- */
+.card,
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.panel {
+  padding: 24px;
+}
+.panel-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.stat-card {
+  padding: 22px 24px;
+}
+.stat-card .label {
+  color: var(--slate-500);
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stat-card .value {
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.2;
+  margin: 6px 0 8px;
+}
+.stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--blue-50);
+  color: var(--blue);
+  display: inline-grid;
+  place-items: center;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--blue-50);
+  color: var(--blue);
+}
+.chip.green {
+  background: #e3f6ec;
+  color: #1d8a55;
+}
+.chip.amber {
+  background: #fff3d6;
+  color: #a87400;
+}
+.chip.red {
+  background: #fbe5e5;
+  color: var(--red);
+}
+
+/* the dark gradient card ("Next booking") */
+.hero-card {
+  background: var(--gradient-card);
+  color: #fff;
+  border-radius: 20px;
+  padding: 26px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px #233d8040;
+  min-height: 210px;
+}
+.hero-card::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  right: -70px;
+  top: -80px;
+  background: #ffffff1a;
+}
+.hero-card::before {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  right: 30px;
+  bottom: -90px;
+  background: #ffffff12;
+}
+.hero-card :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  color: #fff;
+}
+.hero-card .muted {
+  color: #d5e8f6;
+}
+
+/* ---------- tables ---------- */
+.table-clean {
+  --bs-table-bg: transparent;
+  margin: 0;
+}
+.table-clean thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slate-400);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+.table-clean td {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 12px;
+  vertical-align: middle;
+  color: var(--slate-700);
+}
+.table-clean tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table-clean tbody tr.clickable {
+  cursor: pointer;
+}
+.table-clean tbody tr.clickable:hover td {
+  background: var(--surface);
+}
+.cell-title {
+  font-weight: 600;
+  color: var(--navy);
+}
+.cell-sub {
+  font-size: 0.8rem;
+  color: var(--slate-400);
+}
+
+/* ---------- status pills ---------- */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.status-PENDING_LECTURER,
+.status-PENDING_ADMIN {
+  background: #fff3d6;
+  color: #a87400;
+}
+.status-APPROVED {
+  background: #e3f6ec;
+  color: #1d8a55;
+}
+.status-REJECTED {
+  background: #fbe5e5;
+  color: var(--red);
+}
+.status-CANCELLED {
+  background: #eef2f5;
+  color: var(--slate-500);
+}
+.status-COMPLETED {
+  background: var(--blue-50);
+  color: var(--blue);
+}
+
+/* ---------- auth pages ---------- */
+.auth-page {
+  min-height: 100vh;
+  background: var(--gradient-hero);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 24px 60px #0b1a3a40;
+}
+
+/* ---------- rooms ---------- */
+.room-card {
+  overflow: hidden;
+  height: 100%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+}
+.room-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px #1b2f6622;
+  color: inherit;
+}
+.room-photo {
+  height: 150px;
+  background: var(--blue-50);
+  color: var(--blue-200);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.room-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.facility-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin: 0 4px 4px 0;
+  color: var(--slate-500);
+}
+
+/* weekly calendar on the room page */
+.week-grid {
+  display: grid;
+  grid-template-columns: 56px repeat(7, minmax(90px, 1fr));
+  position: relative;
+  min-width: 720px;
+}
+.week-grid .day-head {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+  padding: 6px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.week-grid .day-head.today {
+  color: var(--blue);
+}
+.week-grid .hour-label {
+  font-size: 0.7rem;
+  color: var(--slate-400);
+  text-align: right;
+  padding-right: 8px;
+  transform: translateY(-7px);
+}
+.week-grid .day-col {
+  position: relative;
+  border-left: 1px solid var(--line);
+}
+.week-grid .hour-line {
+  border-top: 1px dashed var(--line);
+}
+.cal-event {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  border-radius: 8px;
+  padding: 3px 6px;
+  font-size: 0.7rem;
+  overflow: hidden;
+  line-height: 1.25;
+  border-left: 3px solid;
+}
+.cal-event.APPROVED,
+.cal-event.COMPLETED {
+  background: var(--blue-50);
+  border-color: var(--navy);
+  color: var(--navy);
+}
+.cal-event.PENDING_LECTURER,
+.cal-event.PENDING_ADMIN {
+  background: #fff8e6;
+  border-color: var(--orange);
+  color: #8a5f00;
+}
+
+/* history timeline on the booking page */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 20px 28px;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.timeline li:last-child::before {
+  display: none;
+}
+.timeline .dot {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--blue-200);
+  background: var(--blue);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--slate-400);
+  padding: 32px 12px;
+}
+.pagination .page-link {
+  border-radius: 8px !important;
+  margin: 0 2px;
+  border-color: var(--line);
+  color: var(--navy);
+}
+.pagination .active > .page-link {
+  background: var(--navy);
+  border-color: var(--navy);
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.next/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# local data and secrets
+.env
+.env.local
+*.db
+*.db-journal
+backend/uploads/
+backend/test-uploads/
+
+# assignment brief from the lecturer (not part of the source)
+final-project.pdf
